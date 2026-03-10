@@ -1,0 +1,242 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 0.75rem 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: background var(--duration-normal) var(--ease-out-expo),
+              backdrop-filter var(--duration-normal) var(--ease-out-expo),
+              opacity var(--duration-fast) var(--ease-out-expo);
+}
+
+.navbar.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.navbar.scrolled {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+/* Logo stays white by default */
+.navbar__logo-main {
+  color: #ffffff;
+  transition: color 0.4s ease;
+}
+
+/* Dark mode — over light sections (projects, clients) */
+.navbar--dark .navbar__logo-main {
+  color: #0a0a0a;
+}
+
+.navbar--dark .navbar__cta {
+  background: #0a0a0a;
+  color: #f5f2ed;
+}
+
+.navbar.scrolled .navbar__link-text {
+  color: #333;
+}
+
+.navbar.scrolled .navbar__link:hover .navbar__link-text {
+  color: #0a0a0a;
+}
+
+.navbar.scrolled .navbar__hamburger span {
+  background: #0a0a0a;
+}
+
+.navbar__inner {
+  max-width: 100%;
+  margin: 0;
+  padding: 0 clamp(1.5rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+/* Logo — extreme left */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  opacity: 0;
+}
+
+.navbar__logo-main {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--color-text-primary);
+}
+
+/* Nav Links — centered */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  justify-self: center;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hide nav links after scrolling past hero */
+.navbar__links--hidden {
+  opacity: 0 !important;
+  pointer-events: none;
+  transform: translateY(-10px);
+}
+
+/* When past hero, switch to 2-col grid (logo + CTA only) */
+.navbar.past-hero .navbar__inner {
+  grid-template-columns: 1fr 0fr 1fr;
+}
+
+.navbar__link {
+  position: relative;
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.navbar__link-text {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  transition: color var(--duration-fast) var(--ease-out-expo);
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.navbar__link:hover .navbar__link-text {
+  color: var(--color-text-primary);
+}
+
+.navbar__link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* CTA Button — right column */
+.navbar__cta {
+  justify-self: end;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  padding: 0.55rem 1.25rem;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: all var(--duration-fast) var(--ease-out-expo);
+}
+
+.navbar__cta:hover {
+  background: var(--color-accent-light);
+  transform: translateY(-1px);
+}
+
+/* Hamburger */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  z-index: 1001;
+}
+
+.navbar__hamburger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--color-text-primary);
+  transition: all var(--duration-fast) var(--ease-out-expo);
+  transform-origin: center;
+}
+
+.navbar__hamburger.active span:first-child {
+  transform: rotate(45deg) translate(2.5px, 2.5px);
+}
+
+.navbar__hamburger.active span:last-child {
+  transform: rotate(-45deg) translate(2.5px, -2.5px);
+}
+
+/* Mobile Menu */
+.navbar__mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-normal) var(--ease-out-expo);
+  z-index: 999;
+}
+
+.navbar__mobile-menu.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.navbar__mobile-link {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  transition: color var(--duration-fast) var(--ease-out-expo);
+}
+
+.navbar__mobile-link:hover {
+  color: var(--color-text-primary);
+}
+
+.navbar__mobile-cta {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  padding: 0.85rem 2rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar__links {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+}

@@ -1,0 +1,143 @@
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import './Navbar.css';
+
+const Navbar = ({ introComplete }) => {
+  const navRef = useRef(null);
+  const logoRef = useRef(null);
+  const linksRef = useRef([]);
+  const ctaRef = useRef(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const [overLight, setOverLight] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 50);
+      setPastHero(scrollY > window.innerHeight * 0.8);
+
+      // Detect if navbar is over a light section
+      const lightSections = document.querySelectorAll('.parallax-section--projects, .parallax-section--clients');
+      let isOverLight = false;
+      lightSections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top < 60 && rect.bottom > 60) {
+          isOverLight = true;
+        }
+      });
+      setOverLight(isOverLight);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!introComplete) return;
+
+    const ctx = gsap.context(() => {
+      gsap.to(logoRef.current, {
+        opacity: 1,
+        duration: 0.3,
+        ease: 'power2.out',
+      });
+
+      gsap.to(linksRef.current.filter(Boolean), {
+        opacity: 1,
+        y: 0,
+        duration: 0.5,
+        stagger: 0.06,
+        ease: 'power3.out',
+        delay: 0.05,
+      });
+
+      gsap.to(ctaRef.current, {
+        opacity: 1,
+        y: 0,
+        duration: 0.5,
+        ease: 'power3.out',
+        delay: 0.2,
+      });
+    }, navRef);
+
+    return () => ctx.revert();
+  }, [introComplete]);
+
+  const navLinks = [
+    { label: 'Home', href: '#home' },
+    { label: 'Project', href: '#works' },
+    { label: 'About Us', href: '#about' },
+    { label: 'Contact', href: '#contact' },
+  ];
+
+  return (
+    <nav
+      className={`navbar ${scrolled ? 'scrolled' : ''} ${introComplete ? 'visible' : ''} ${pastHero ? 'past-hero' : ''} ${overLight ? 'navbar--dark' : ''}`}
+      ref={navRef}
+      id="main-navbar"
+    >
+      <div className="navbar__inner">
+        {/* Logo — extreme left */}
+        <a href="/" className="navbar__logo" ref={logoRef} id="navbar-logo">
+          <span className="navbar__logo-main">KOVANTRA</span>
+        </a>
+
+        {/* Navigation links — centered, hidden after hero */}
+        <div className={`navbar__links ${pastHero ? 'navbar__links--hidden' : ''}`}>
+          {navLinks.map((link, i) => (
+            <a
+              key={link.label}
+              href={link.href}
+              className="navbar__link"
+              ref={(el) => (linksRef.current[i] = el)}
+              id={`nav-link-${link.label.toLowerCase().replace(/\s/g, '-')}`}
+            >
+              <span className="navbar__link-text">{link.label}</span>
+            </a>
+          ))}
+        </div>
+
+        {/* CTA — extreme right */}
+        <a
+          href="#contact"
+          className="navbar__cta"
+          ref={ctaRef}
+          id="nav-cta-enquire"
+        >
+          Get in touch
+        </a>
+
+        {/* Hamburger */}
+        <button
+          className={`navbar__hamburger ${menuOpen ? 'active' : ''}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+          id="navbar-hamburger"
+        >
+          <span />
+          <span />
+        </button>
+      </div>
+
+      {/* Mobile Menu */}
+      <div className={`navbar__mobile-menu ${menuOpen ? 'open' : ''}`} id="mobile-menu">
+        {navLinks.map((link) => (
+          <a
+            key={link.label}
+            href={link.href}
+            className="navbar__mobile-link"
+            onClick={() => setMenuOpen(false)}
+          >
+            {link.label}
+          </a>
+        ))}
+        <a href="#contact" className="navbar__mobile-cta" onClick={() => setMenuOpen(false)}>
+          Get in touch
+        </a>
+      </div>
+    </nav>
+  );
+};
+
+export default Navbar;

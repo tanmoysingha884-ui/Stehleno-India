@@ -1,0 +1,137 @@
+.clients {
+  padding: clamp(8rem, 15vh, 12rem) 0;
+  background: #f5f2ed;
+  overflow: hidden;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* =========================
+   HEADING
+   ========================= */
+.clients__heading-wrapper {
+  text-align: center;
+  padding: clamp(3rem, 6vh, 5rem) 0;
+}
+
+.clients__heading {
+  font-family: var(--font-sans);
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 700;
+  color: #0a0a0a;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+/* =========================
+   MARQUEE
+   ========================= */
+.clients__marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.clients__marquee-track {
+  display: flex;
+  align-items: center;
+  gap: clamp(4rem, 8vw, 8rem);
+  width: max-content;
+  will-change: transform;
+  animation: marquee-left var(--marquee-speed, 35s) linear infinite;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause on hover */
+.clients__marquee-wrapper:hover .clients__marquee-track {
+  animation-play-state: paused;
+}
+
+/* =========================
+   LOGO ITEM
+   ========================= */
+.clients__logo-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+  padding: 1.5rem 3rem;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.3s ease;
+  opacity: 0.4;
+  cursor: default;
+}
+
+.clients__logo-item:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Icon */
+.clients__icon {
+  width: clamp(64px, 8vw, 100px);
+  height: clamp(64px, 8vw, 100px);
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+.clients__logo-item:hover .clients__icon {
+  color: #0a0a0a;
+}
+
+/* Name */
+.clients__logo-name {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #888;
+  transition: color 0.3s ease;
+}
+
+.clients__logo-item:hover .clients__logo-name {
+  color: #0a0a0a;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 768px) {
+  .clients {
+    padding: 3rem 0;
+  }
+
+  .clients__heading-wrapper {
+    padding: 2rem 0;
+  }
+
+  .clients__logo-item {
+    padding: 0.75rem 1rem;
+  }
+}
