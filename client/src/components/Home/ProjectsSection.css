@@ -26,6 +26,7 @@
   letter-spacing: -0.03em;
   color: #0a0a0a;
   text-transform: uppercase;
+  width: fit-content;
 }
 
 .featured__heading-line {
@@ -35,6 +36,10 @@
 
 .featured__heading-line--indent {
   padding-left: clamp(2rem, 8vw, 8rem);
+}
+
+.featured__heading-line--indent-2 {
+  text-align: right;
 }
 
 /* =========================

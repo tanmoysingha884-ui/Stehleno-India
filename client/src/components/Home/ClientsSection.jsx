@@ -114,11 +114,12 @@ const BrandIcon = ({ id }) => {
 
 const MarqueeRow = ({ clients, direction = 'left', speed = 30 }) => {
   const doubled = [...clients, ...clients];
+  const trackClass = `clients__marquee-track${direction === 'right' ? ' clients__marquee-track--reverse' : ''}`;
 
   return (
     <div className="clients__marquee-wrapper">
       <div
-        className="clients__marquee-track"
+        className={trackClass}
         style={{ '--marquee-speed': `${speed}s` }}
       >
         {doubled.map((client, i) => (
@@ -165,7 +166,7 @@ const ClientsSection = () => {
         <h2 className="clients__heading">Clients</h2>
       </div>
 
-      <MarqueeRow clients={clientsRow2} speed={12} />
+      <MarqueeRow clients={clientsRow2} direction="right" speed={12} />
     </section>
   );
 };

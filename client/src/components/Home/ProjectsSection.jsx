@@ -186,7 +186,7 @@ const ProjectsSection = () => {
             <span className="featured__heading-line" ref={headingLine1Ref}>
               FEATURED
             </span>
-            <span className="featured__heading-line featured__heading-line--indent" ref={headingLine2Ref}>
+            <span className="featured__heading-line featured__heading-line--indent-2" ref={headingLine2Ref}>
               WORKS
             </span>
           </h2>

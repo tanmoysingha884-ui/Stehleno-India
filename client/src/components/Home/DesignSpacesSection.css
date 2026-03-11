@@ -1,0 +1,126 @@
+/* =========================
+   DESIGN SPACES SECTION
+   ========================= */
+.design-spaces {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f2ed;
+  overflow: hidden;
+}
+
+/* =========================
+   LARGE STACKED TEXT
+   ========================= */
+.design-spaces__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 0 clamp(1.5rem, 5vw, 5rem);
+  z-index: 1;
+  width: 100%;
+  max-width: 1440px;
+}
+
+.design-spaces__line {
+  font-family: var(--font-sans);
+  font-size: clamp(4rem, 10vw, 9.5rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: #0a0a0a;
+  text-transform: uppercase;
+  display: block;
+  will-change: opacity, transform;
+}
+
+.design-spaces__line:nth-child(1) { 
+  margin-left: auto;
+  text-align: right;
+  max-width: 80%;
+}
+.design-spaces__line:nth-child(2) { 
+  align-self: flex-start;
+  margin-right: 35%; /* Make space for video card */
+}
+.design-spaces__line:nth-child(3) { 
+  align-self: flex-start;
+  padding-left: 5vw;
+}
+
+/* =========================
+   VIDEO CARD — starts as small rounded card
+   ========================= */
+.design-spaces__video-card {
+  position: absolute;
+  top: 38%;
+  right: 5%;
+  width: clamp(300px, 35vw, 550px);
+  height: clamp(200px, 22vw, 380px);
+  border-radius: 20px;
+  overflow: hidden;
+  z-index: 5;
+  box-shadow: 
+    0 30px 60px rgba(0, 0, 0, 0.25);
+  will-change: width, height, top, right, border-radius, transform;
+}
+
+.design-spaces__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Pause button */
+.design-spaces__pause-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+  z-index: 6;
+}
+
+.design-spaces__pause-btn:hover {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 1024px) {
+  .design-spaces__video-card {
+    top: 25%;
+    right: 5%;
+    width: 200px;
+    height: 140px;
+  }
+}
+
+@media (max-width: 768px) {
+  .design-spaces__line {
+    font-size: clamp(2.5rem, 12vw, 4.5rem);
+  }
+
+  .design-spaces__video-card {
+    top: 28%;
+    right: 4%;
+    width: 150px;
+    height: 100px;
+    border-radius: 8px;
+  }
+}

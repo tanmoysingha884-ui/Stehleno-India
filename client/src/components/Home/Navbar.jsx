@@ -18,18 +18,22 @@ const Navbar = ({ introComplete }) => {
       setScrolled(scrollY > 50);
       setPastHero(scrollY > window.innerHeight * 0.8);
 
-      // Detect if navbar is over a light section
-      const lightSections = document.querySelectorAll('.parallax-section--projects, .parallax-section--clients');
+      // Detect if navbar is over a light-background section
+      const navbarY = 40; // approximate vertical center of navbar
+      const lightSections = document.querySelectorAll(
+        '.parallax-section--projects, .parallax-section--clients'
+      );
       let isOverLight = false;
       lightSections.forEach((section) => {
         const rect = section.getBoundingClientRect();
-        if (rect.top < 60 && rect.bottom > 60) {
+        if (rect.top < navbarY && rect.bottom > navbarY) {
           isOverLight = true;
         }
       });
       setOverLight(isOverLight);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // run once on mount
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -83,30 +87,32 @@ const Navbar = ({ introComplete }) => {
           <span className="navbar__logo-main">KOVANTRA</span>
         </a>
 
-        {/* Navigation links — centered, hidden after hero */}
-        <div className={`navbar__links ${pastHero ? 'navbar__links--hidden' : ''}`}>
-          {navLinks.map((link, i) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="navbar__link"
-              ref={(el) => (linksRef.current[i] = el)}
-              id={`nav-link-${link.label.toLowerCase().replace(/\s/g, '-')}`}
-            >
-              <span className="navbar__link-text">{link.label}</span>
-            </a>
-          ))}
-        </div>
+        {/* Right group — links + CTA (links start on right, move to center on scroll) */}
+        <div className="navbar__right-group">
+          <div className={`navbar__links`}>
+            {navLinks.map((link, i) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="navbar__link"
+                ref={(el) => (linksRef.current[i] = el)}
+                id={`nav-link-${link.label.toLowerCase().replace(/\s/g, '-')}`}
+              >
+                <span className="navbar__link-text">{link.label}</span>
+              </a>
+            ))}
+          </div>
 
-        {/* CTA — extreme right */}
-        <a
-          href="#contact"
-          className="navbar__cta"
-          ref={ctaRef}
-          id="nav-cta-enquire"
-        >
-          Get in touch
-        </a>
+          {/* CTA — extreme right */}
+          <a
+            href="#contact"
+            className="navbar__cta"
+            ref={ctaRef}
+            id="nav-cta-enquire"
+          >
+            Get in touch
+          </a>
+        </div>
 
         {/* Hamburger */}
         <button

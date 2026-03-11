@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from '../components/Home/Navbar';
 import HeroSection from '../components/Home/HeroSection';
+import DesignSpacesSection from '../components/Home/DesignSpacesSection';
 import ProjectsSection from '../components/Home/ProjectsSection';
 import ClientsSection from '../components/Home/ClientsSection';
 import Footer from '../components/Home/Footer';
@@ -13,6 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 const Homepage = () => {
   const [introComplete, setIntroComplete] = useState(false);
   const heroRef = useRef(null);
+  const designRef = useRef(null);
   const projectsRef = useRef(null);
   const clientsRef = useRef(null);
   const footerRef = useRef(null);
@@ -23,17 +25,7 @@ const Homepage = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // ─── HERO: slows down as you scroll away ───
-      gsap.to(heroRef.current, {
-        yPercent: 25,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.6,
-        },
-      });
+      // ─── HERO: parallax disabled — clip-path scroll handled inside HeroSection ───
 
       // ─── PROJECTS: rises up smoothly ───
       gsap.fromTo(
@@ -93,6 +85,9 @@ const Homepage = () => {
       <main>
         <div ref={heroRef} className="parallax-section parallax-section--hero">
           <HeroSection onIntroComplete={handleIntroComplete} />
+        </div>
+        <div ref={designRef} className="parallax-section parallax-section--design">
+          <DesignSpacesSection />
         </div>
         <div ref={projectsRef} className="parallax-section parallax-section--projects">
           <ProjectsSection />

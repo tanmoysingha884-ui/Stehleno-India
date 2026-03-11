@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
 
 :root {
   /* Colors */
@@ -17,6 +17,7 @@
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Playfair Display', Georgia, serif;
+  --font-logo: 'Outfit', 'Inter', sans-serif;
 
   /* Spacing */
   --space-xs: 0.25rem;
@@ -125,6 +126,7 @@ ul, ol {
 
 .parallax-section--hero {
   z-index: 1;
+  height: 200vh;
 }
 
 .parallax-section--projects {
