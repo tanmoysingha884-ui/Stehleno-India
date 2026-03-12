@@ -8,64 +8,103 @@ gsap.registerPlugin(ScrollTrigger);
 
 const DesignSpacesSection = () => {
   const sectionRef = useRef(null);
-  const videoCardRef = useRef(null);
-  const videoRef = useRef(null);
   const line1Ref = useRef(null);
   const line2Ref = useRef(null);
   const line3Ref = useRef(null);
+  const imageCardRef = useRef(null);
+  const overlayRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       const section = sectionRef.current;
-      const card = videoCardRef.current;
+      const line1 = line1Ref.current;
+      const line2 = line2Ref.current;
+      const line3 = line3Ref.current;
+      const card = imageCardRef.current;
+      const overlay = overlayRef.current;
 
-      // Pin the section for scroll-driven animation
+      // Position the overlay exactly on top of the inline card
+      const positionOverlay = () => {
+        const cardRect = card.getBoundingClientRect();
+        const sectionRect = section.getBoundingClientRect();
+        gsap.set(overlay, {
+          top: cardRect.top - sectionRect.top,
+          left: cardRect.left - sectionRect.left,
+          width: cardRect.width,
+          height: cardRect.height,
+        });
+      };
+
+      // Master timeline — pinned for 5x viewport scroll
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: 'top top',
-          end: '+=120%',
+          end: '+=500%',
           pin: true,
-          scrub: 1,
+          scrub: 1.2,
+          anticipatePin: 1,
         },
       });
 
-      // Frame 1 -> 2 -> 3 Sequence
-      // 1. Text lines slide horizontally while video grows
-      tl.to(line1Ref.current, { x: '-15vw', opacity: 0.2, duration: 1 }, 0);
-      tl.to(line2Ref.current, { x: '15vw', opacity: 0.2, duration: 1 }, 0);
-      tl.to(line3Ref.current, { x: '-10vw', opacity: 0.2, duration: 1 }, 0);
+      // ─── PHASE 1: Text aligns from scattered to readable (0 → 2) ───
+      tl.fromTo(line1,
+        { x: '40%' },
+        { x: '0%', duration: 2, ease: 'power2.out' },
+        0
+      );
 
-      tl.to(card, {
+      tl.fromTo(line2,
+        { x: '-45%' },
+        { x: '0%', duration: 2, ease: 'power2.out' },
+        0
+      );
+
+      tl.fromTo(line3,
+        { x: '30%' },
+        { x: '0%', duration: 2, ease: 'power2.out' },
+        0
+      );
+
+      // ─── PHASE 2: Hold aligned text + position overlay on card (2 → 3.5) ───
+      tl.call(() => positionOverlay());
+      tl.to({}, { duration: 1.5 });
+
+      // ─── PHASE 3: Overlay appears and grows to ~60vw centered (3.5 → 5.5) ───
+      // Overlay fades in right on top of the inline card, then grows
+      tl.to(overlay, {
+        opacity: 1,
+        duration: 0.3,
+      }, '+=0');
+
+      tl.to(overlay, {
         width: '60vw',
-        height: '70vh',
+        height: '65vh',
         top: '50%',
         left: '50%',
-        right: 'auto',
         xPercent: -50,
         yPercent: -50,
-        borderRadius: '24px',
-        duration: 1,
+        borderRadius: '20px',
+        duration: 2,
         ease: 'power2.inOut',
-      }, 0);
+      }, '<+=0.1');
 
-      // 2. Video overlaps everything and goes full screen
-      tl.to(card, {
+      // ─── PHASE 4: Overlay goes fullscreen (5.5 → 7.5) ───
+      tl.to(overlay, {
         width: '100vw',
         height: '100vh',
-        top: 0,
-        left: 0,
+        top: '0',
+        left: '0',
         xPercent: 0,
         yPercent: 0,
         borderRadius: '0px',
-        duration: 1,
-        ease: 'power4.inOut',
+        duration: 2,
+        ease: 'power3.inOut',
       }, '+=0.2');
 
-      tl.to([line1Ref.current, line2Ref.current, line3Ref.current], {
-        opacity: 0,
-        duration: 0.5,
-      }, '<');
+      // ─── PHASE 5: Hold full image (7.5 → 8.5) ───
+      tl.to({}, { duration: 1 });
+
     }, sectionRef);
 
     return () => ctx.revert();
@@ -73,36 +112,26 @@ const DesignSpacesSection = () => {
 
   return (
     <section className="design-spaces" ref={sectionRef} id="design-spaces">
-      {/* Large stacked text */}
+      {/* Text — starts scattered, aligns on scroll */}
       <div className="design-spaces__text">
         <span className="design-spaces__line" ref={line1Ref}>
           WE DESIGN
         </span>
-        <span className="design-spaces__line" ref={line2Ref}>
+        <span className="design-spaces__line design-spaces__line--with-image" ref={line2Ref}>
           SPACES
+          {/* Inline image card — sits right next to "SPACES" in the text flow */}
+          <span className="design-spaces__image-card" ref={imageCardRef}>
+            <img src={heroBg} alt="Interior design" />
+          </span>
         </span>
         <span className="design-spaces__line" ref={line3Ref}>
           PEOPLE LOVE
         </span>
       </div>
 
-      {/* Video card — starts small, expands to fullscreen on scroll */}
-      <div className="design-spaces__video-card" ref={videoCardRef}>
-        <video
-          ref={videoRef}
-          className="design-spaces__video"
-          src="https://assets.mixkit.co/videos/preview/mixkit-modern-apartment-architecture-31514-large.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-        />
-        <button className="design-spaces__pause-btn" aria-label="Pause video">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
-            <rect x="6" y="4" width="4" height="16" rx="1" />
-            <rect x="14" y="4" width="4" height="16" rx="1" />
-          </svg>
-        </button>
+      {/* Overlay — starts invisible on top of inline card, grows to fullscreen */}
+      <div className="design-spaces__overlay" ref={overlayRef}>
+        <img src={heroBg} alt="Interior design" />
       </div>
     </section>
   );

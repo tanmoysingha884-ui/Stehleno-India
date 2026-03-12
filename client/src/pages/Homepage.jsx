@@ -14,7 +14,6 @@ gsap.registerPlugin(ScrollTrigger);
 const Homepage = () => {
   const [introComplete, setIntroComplete] = useState(false);
   const heroRef = useRef(null);
-  const designRef = useRef(null);
   const projectsRef = useRef(null);
   const clientsRef = useRef(null);
   const footerRef = useRef(null);
@@ -96,9 +95,10 @@ const Homepage = () => {
         <div ref={heroRef} className="parallax-section parallax-section--hero">
           <HeroSection onIntroComplete={handleIntroComplete} />
         </div>
-        <div ref={designRef} className="parallax-section parallax-section--design">
-          <DesignSpacesSection />
-        </div>
+        {/* No parallax wrapper — DesignSpacesSection handles its own
+            ScrollTrigger pin. A parent with will-change:transform or
+            overflow:hidden breaks position:fixed pinning. */}
+        <DesignSpacesSection />
         <div ref={projectsRef} className="parallax-section parallax-section--projects">
           <ProjectsSection />
         </div>
