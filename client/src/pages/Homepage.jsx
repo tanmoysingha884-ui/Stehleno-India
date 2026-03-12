@@ -25,7 +25,17 @@ const Homepage = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // ─── HERO: parallax disabled — clip-path scroll handled inside HeroSection ───
+      // ─── HERO: slows down as you scroll away ───
+      gsap.to(heroRef.current, {
+        yPercent: 25,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.6,
+        },
+      });
 
       // ─── PROJECTS: rises up smoothly ───
       gsap.fromTo(

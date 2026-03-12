@@ -24,7 +24,7 @@ const DesignSpacesSection = () => {
         scrollTrigger: {
           trigger: section,
           start: 'top top',
-          end: '+=250%', // Longer scroll for more frames
+          end: '+=120%',
           pin: true,
           scrub: 1,
         },
@@ -40,8 +40,9 @@ const DesignSpacesSection = () => {
         width: '60vw',
         height: '70vh',
         top: '50%',
-        right: '50%',
-        xPercent: 50,
+        left: '50%',
+        right: 'auto',
+        xPercent: -50,
         yPercent: -50,
         borderRadius: '24px',
         duration: 1,
@@ -52,8 +53,10 @@ const DesignSpacesSection = () => {
       tl.to(card, {
         width: '100vw',
         height: '100vh',
-        xPercent: 50,
-        yPercent: -50,
+        top: 0,
+        left: 0,
+        xPercent: 0,
+        yPercent: 0,
         borderRadius: '0px',
         duration: 1,
         ease: 'power4.inOut',

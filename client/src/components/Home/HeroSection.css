@@ -1,81 +1,188 @@
-/* ─────────────────────────────────────────────────
-   HERO — WE DESIGN SPACES PEOPLE LOVE
-   ───────────────────────────────────────────────── */
-
-/* Override parent will-change so position:fixed (used by GSAP internally)
-   is not trapped inside a transform container                            */
-.parallax-section--hero {
-  will-change: auto !important;
-}
-
-.hero-ws {
-  position: sticky;
-  top: 0;
+.hero {
+  position: relative;
   width: 100%;
   height: 100vh;
+  min-height: 600px;
   overflow: hidden;
-  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: #0a0a0a;
 }
 
-/* Full-screen image layer — starts clipped as a floating thumbnail */
-.hero-ws__img-layer {
-  position: absolute;
+/* =========================
+   BLACK INTRO OVERLAY — covers screen on load
+   ========================= */
+.hero__intro-overlay {
+  position: fixed;
   inset: 0;
-  z-index: 2;
-  /* Thumbnail sits at the right-centre of the viewport
-     top=27%  right=4%  bottom=29%  left=58%  → ~38 wide × 44 tall */
-  clip-path: inset(27% 4% 29% 58% round 12px);
-  will-change: clip-path;
+  z-index: 99;
+  background: #0a0a0a;
+  pointer-events: none;
 }
 
-.hero-ws__img-layer img {
+/* =========================
+   INTRO TEXT — centered logo, becomes navbar logo
+   ========================= */
+.hero__intro-text {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hero__intro-kovantra {
+  font-family: var(--font-logo);
+  font-size: 8rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  display: inline-block;
+}
+
+
+/* =========================
+   BLURRED BACKGROUND
+   ========================= */
+.hero__bg-blur {
+  position: absolute;
+  inset: -60px; /* extend beyond edges to hide blur border artifacts */
+  z-index: 0;
+  opacity: 0;
+}
+
+.hero__bg-blur-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  display: block;
+  filter: blur(25px) saturate(0.85) brightness(0.9);
+  transform: scale(1.15);
 }
 
-/* Text container — fills section, clips rows as they animate in/out */
-.hero-ws__body {
+/* =========================
+   MAIN IMAGE — centered with balanced margins
+   ========================= */
+.hero__image-container {
   position: relative;
   z-index: 1;
+  width: calc(100% - 120px);  /* 60px margin on each side */
+  max-width: 1600px;
+  height: calc(100vh - 120px); /* 60px margin top and bottom */
+  overflow: hidden;
+  border-radius: 2px;
+  opacity: 0;
+  clip-path: inset(50% 50% 50% 50%);
+  will-change: clip-path;
+}
+
+.hero__main-image {
   width: 100%;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
-}
-
-/* Giant text rows */
-.hero-ws__row {
-  font-family: 'Inter', var(--font-logo), 'Arial Black', sans-serif;
-  font-size: clamp(3.5rem, 15vw, 16rem);
-  font-weight: 900;
-  line-height: 0.90;
-  letter-spacing: -0.03em;
-  color: #0a0a0a;
-  text-transform: uppercase;
-  white-space: nowrap;
-  padding: 0 clamp(1rem, 2.5vw, 2.5rem);
+  object-fit: cover;
+  object-position: center;
   will-change: transform;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
-/* ─── Responsive ─── */
+/* =========================
+   CORNER ELEMENTS
+   ========================= */
+.hero__corner {
+  position: absolute;
+  z-index: 3;
+  opacity: 0;
+}
+
+/* Top-Left: Time */
+.hero__corner--tl {
+  top: clamp(1.25rem, 2.5vh, 2rem);
+  left: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.hero__time {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+}
+
+/* Top-Right: ARCHITECTURE (vertical) */
+.hero__corner--tr {
+  top: clamp(1.25rem, 2.5vh, 2rem);
+  right: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.hero__arch-text {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Bottom-Left: Brand name */
+.hero__corner--bl {
+  bottom: clamp(1.5rem, 3vh, 2.5rem);
+  left: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.hero__brand {
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--color-text-primary);
+}
+
+/* Bottom-Right: Year */
+.hero__corner--br {
+  bottom: clamp(1.5rem, 3vh, 2.5rem);
+  right: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.hero__year {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--color-text-secondary);
+}
+
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 1024px) {
+  .hero__image-container {
+    width: calc(100% - 80px);  /* 40px each side */
+    height: calc(100vh - 80px);
+  }
+}
+
 @media (max-width: 768px) {
-  .hero-ws__row {
-    font-size: clamp(2.5rem, 13vw, 7rem);
-    padding: 0 1rem;
+  .hero__image-container {
+    width: calc(100% - 40px);   /* 20px each side */
+    height: calc(100vh - 40px);
   }
 
-  .hero-ws__img-layer {
-    clip-path: inset(32% 4% 32% 40% round 10px);
+  .hero__intro-kovantra {
+    font-size: clamp(2.5rem, 12vw, 5rem);
+  }
+
+  .hero__corner--tr {
+    display: none;
   }
 }
-
-
-

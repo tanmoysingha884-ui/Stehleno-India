@@ -21,7 +21,7 @@ const Navbar = ({ introComplete }) => {
       // Detect if navbar is over a light-background section
       const navbarY = 40; // approximate vertical center of navbar
       const lightSections = document.querySelectorAll(
-        '.parallax-section--projects, .parallax-section--clients'
+        '.parallax-section--design, .parallax-section--projects, .parallax-section--clients'
       );
       let isOverLight = false;
       lightSections.forEach((section) => {
