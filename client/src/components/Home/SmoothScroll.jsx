@@ -11,28 +11,30 @@ const SmoothScroll = ({ children }) => {
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.6,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
+      easing: (t) => 1 - Math.pow(1 - t, 4), 
       smoothWheel: true,
-      wheelMultiplier: 0.8,
-      touchMultiplier: 2,
+      smoothTouch: false,
+      multiplier: 1, 
+      lerp: 0.1,
     });
 
     lenisRef.current = lenis;
 
-    // Integrate Lenis with GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update);
 
-    gsap.ticker.add((time) => {
+    const onRaf = (time) => {
       lenis.raf(time * 1000);
-    });
+    };
 
+    gsap.ticker.add(onRaf);
+    
     gsap.ticker.lagSmoothing(0);
+
+    ScrollTrigger.refresh();
 
     return () => {
       lenis.destroy();
-      gsap.ticker.remove(lenis.raf);
+      gsap.ticker.remove(onRaf);
     };
   }, []);
 

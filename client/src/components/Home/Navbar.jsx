@@ -13,28 +13,44 @@ const Navbar = ({ introComplete }) => {
   const [overLight, setOverLight] = useState(false);
 
   useEffect(() => {
+    const getThemeUnderNavbar = () => {
+      const navEl = navRef.current;
+      const navRect = navEl?.getBoundingClientRect();
+
+      const probeX = window.innerWidth / 2;
+      const probeY = navRect
+        ? Math.min(window.innerHeight - 1, Math.max(0, navRect.bottom + 1))
+        : 40;
+
+      const elements = typeof document.elementsFromPoint === 'function'
+        ? document.elementsFromPoint(probeX, probeY)
+        : [document.elementFromPoint(probeX, probeY)].filter(Boolean);
+
+      for (const el of elements) {
+        if (!el) continue;
+        if (navEl && navEl.contains(el)) continue;
+        const themed = el.closest?.('[data-nav-theme]');
+        if (themed) return themed.getAttribute('data-nav-theme');
+      }
+
+      return null;
+    };
+
     const handleScroll = () => {
       const scrollY = window.scrollY;
       setScrolled(scrollY > 50);
       setPastHero(scrollY > window.innerHeight * 0.8);
 
-      // Detect if navbar is over a light-background section
-      const navbarY = 40; // approximate vertical center of navbar
-      const lightSections = document.querySelectorAll(
-        '.parallax-section--design, .parallax-section--projects, .parallax-section--clients'
-      );
-      let isOverLight = false;
-      lightSections.forEach((section) => {
-        const rect = section.getBoundingClientRect();
-        if (rect.top < navbarY && rect.bottom > navbarY) {
-          isOverLight = true;
-        }
-      });
-      setOverLight(isOverLight);
+      const theme = getThemeUnderNavbar();
+      setOverLight(theme === 'light');
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // run once on mount
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll);
+    handleScroll();
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -82,12 +98,10 @@ const Navbar = ({ introComplete }) => {
       id="main-navbar"
     >
       <div className="navbar__inner">
-        {/* Logo — extreme left */}
         <a href="/" className="navbar__logo" ref={logoRef} id="navbar-logo">
           <span className="navbar__logo-main">KOVANTRA</span>
         </a>
 
-        {/* Right group — links + CTA (links start on right, move to center on scroll) */}
         <div className="navbar__right-group">
           <div className={`navbar__links`}>
             {navLinks.map((link, i) => (
@@ -103,7 +117,6 @@ const Navbar = ({ introComplete }) => {
             ))}
           </div>
 
-          {/* CTA — extreme right */}
           <a
             href="#contact"
             className="navbar__cta"
@@ -114,7 +127,6 @@ const Navbar = ({ introComplete }) => {
           </a>
         </div>
 
-        {/* Hamburger */}
         <button
           className={`navbar__hamburger ${menuOpen ? 'active' : ''}`}
           onClick={() => setMenuOpen(!menuOpen)}
@@ -126,7 +138,6 @@ const Navbar = ({ introComplete }) => {
         </button>
       </div>
 
-      {/* Mobile Menu */}
       <div className={`navbar__mobile-menu ${menuOpen ? 'open' : ''}`} id="mobile-menu">
         {navLinks.map((link) => (
           <a

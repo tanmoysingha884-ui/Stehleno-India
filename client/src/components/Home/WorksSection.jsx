@@ -22,64 +22,73 @@ const projects = [
 const WorksSection = () => {
   const sectionRef = useRef(null);
   const cardsRef = useRef([]);
+  const counterRef = useRef(null);
 
   useEffect(() => {
     const cards = cardsRef.current.filter(Boolean);
     const totalCards = cards.length;
 
+    const viewportH = window.innerHeight;
+    const cardH = Math.max(420, Math.min(viewportH * 0.65, 640));
+    
+    const PEEK_Y = [
+      -Math.round(cardH * 0.07),
+      -Math.round(cardH * 0.13),
+      -Math.round(cardH * 0.18),
+    ];
+
     const ctx = gsap.context(() => {
-      // Calculate where each card needs to go in the row
-      // The row is at the bottom of the viewport
-      const getRowPosition = (index) => {
-        const cardWidth = 240;
-        const gap = 20;
-        const totalRowWidth = totalCards * cardWidth + (totalCards - 1) * gap;
-        const startX = (window.innerWidth - totalRowWidth) / 2;
-        const targetX = startX + index * (cardWidth + gap);
-        
-        // Stack center position
-        const stackCenterX = window.innerWidth / 2;
-        const stackCenterY = window.innerHeight * 0.35;
-        
-        // Row position (bottom of viewport)
-        const rowY = window.innerHeight * 0.72;
-        
-        return {
-          x: targetX - stackCenterX + cardWidth / 2,
-          y: rowY - stackCenterY,
-        };
-      };
+      gsap.set(cards, { yPercent: 130, y: 0 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: `+=${totalCards * 500 + 400}`,
+          end: `+=${totalCards * 850 + 400}`,
           pin: true,
-          scrub: 1,
+          scrub: true,
           anticipatePin: 1,
+          onUpdate: (self) => {
+            if (!counterRef.current) return;
+            const idx = Math.min(
+              Math.floor(self.progress * totalCards),
+              totalCards - 1
+            );
+            counterRef.current.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(totalCards).padStart(2, '0')}`;
+          },
         },
       });
 
-      // Animate each card from stack to its row position
-      cards.forEach((card, i) => {
-        const pos = getRowPosition(i);
+      for (let i = 0; i < totalCards; i++) {
+        const atTime = i === 0 ? 0 : '>0.5';
 
         tl.to(
-          card,
-          {
-            x: pos.x,
-            y: pos.y,
-            rotation: 0,
-            scale: 0.55,
-            duration: 1,
-            ease: 'power2.inOut',
-          },
-          i * 0.7
+          cards[i],
+          { yPercent: 0, y: 0, duration: 1.2, ease: 'power3.inOut' },
+          atTime
         );
-      });
 
-      // Small pause at the end to show the full row
+        for (let j = 0; j < i; j++) {
+          const depth = i - j - 1;
+          if (depth < PEEK_Y.length) {
+            tl.to(
+              cards[j],
+              { y: PEEK_Y[depth], duration: 1.2, ease: 'power3.inOut' },
+              '<'
+            );
+          } else {
+            tl.to(
+              cards[j],
+              { y: PEEK_Y[PEEK_Y.length - 1] - 20, opacity: 0, duration: 0.8, ease: 'power2.in' },
+              '<'
+            );
+          }
+        }
+
+        tl.to({}, { duration: 0.7 });
+      }
+
+      // Final hold
       tl.to({}, { duration: 0.5 });
     }, sectionRef);
 
@@ -87,24 +96,22 @@ const WorksSection = () => {
   }, []);
 
   return (
-    <section className="works" ref={sectionRef} id="works">
-      {/* Background text — WORKS */}
+    <section className="works" ref={sectionRef} id="works" data-nav-theme="light">
       <div className="works__bg-text" aria-hidden="true">
         <span>WORKS</span>
       </div>
 
-      {/* Card stack — starts centered, cards move to row on scroll */}
-      <div className="works__stack">
+      <div className="works__stage">
         {projects.map((project, i) => (
           <div
             className="works__card"
             key={project.id}
             ref={(el) => (cardsRef.current[i] = el)}
-            style={{
-              zIndex: projects.length - i,
-              transform: `translateY(${i * -6}px) rotate(${(i - 2) * 2}deg)`,
-            }}
+            style={{ zIndex: i + 1 }}
+            data-nav-theme="dark"
           >
+
+            
             <div className="works__card-image-wrapper">
               <img
                 src={project.image}
@@ -112,18 +119,16 @@ const WorksSection = () => {
                 className="works__card-image"
               />
             </div>
-            <div className="works__card-info">
-              <span className="works__card-category">{project.category}</span>
-              <h3 className="works__card-name">{project.name}</h3>
+            
+            <div className="works__card-label">
+              <span className="works__card-name">{project.name}</span>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Scroll hint */}
-      <div className="works__scroll-hint">
-        <span>Scroll to explore</span>
-        <div className="works__scroll-line" />
+      <div className="works__counter" ref={counterRef}>
+        01 / 05
       </div>
     </section>
   );

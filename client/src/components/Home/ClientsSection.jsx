@@ -159,7 +159,7 @@ const ClientsSection = () => {
   }, []);
 
   return (
-    <section className="clients" ref={sectionRef} id="clients-section">
+    <section className="clients" ref={sectionRef} id="clients-section" data-nav-theme="light">
       <MarqueeRow clients={clientsRow1} speed={15} />
 
       <div className="clients__heading-wrapper" ref={headingRef}>

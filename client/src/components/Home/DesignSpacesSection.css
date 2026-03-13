@@ -1,6 +1,4 @@
-/* =========================
-   DESIGN SPACES SECTION
-   ========================= */
+
 .design-spaces {
   position: relative;
   width: 100%;
@@ -8,13 +6,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f5f2ed;
+  background: var(--color-theme-bg);
   overflow: hidden;
+  padding-top: 4rem; 
 }
 
-/* =========================
-   TEXT WRAPPER
-   ========================= */
+
 .design-spaces__text {
   position: relative;
   display: flex;
@@ -26,15 +23,12 @@
   padding: 0 clamp(1.5rem, 4vw, 5rem);
 }
 
-/* =========================
-   EACH TEXT LINE
-   ========================= */
 .design-spaces__line {
-  font-family: var(--font-sans);
+  font-family: var(--font-logo);
   font-size: clamp(4rem, 11vw, 11rem);
-  font-weight: 500;
+  font-weight: 300;
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: 0.02em;
   color: #0a0a0a;
   text-transform: uppercase;
   display: block;
@@ -43,16 +37,13 @@
   position: relative;
 }
 
-/* Line 2 "SPACES" — flex row so image sits inline */
 .design-spaces__line--with-image {
   display: inline-flex;
   align-items: center;
   gap: clamp(0.5rem, 2vw, 2rem);
 }
 
-/* =========================
-   INLINE IMAGE CARD — sits in the text flow
-   ========================= */
+
 .design-spaces__image-card {
   position: relative;
   display: inline-flex;
@@ -71,13 +62,8 @@
   display: block;
 }
 
-/* =========================
-   EXPANDING OVERLAY — grows from card position to fullscreen
-   Positioned to visually overlap the inline card
-   ========================= */
 .design-spaces__overlay {
   position: absolute;
-  /* Start matching the inline card's approximate position */
   top: 36%;
   left: 52%;
   width: clamp(160px, 22vw, 360px);
@@ -97,9 +83,6 @@
   display: block;
 }
 
-/* =========================
-   RESPONSIVE
-   ========================= */
 @media (max-width: 1024px) {
   .design-spaces__line {
     font-size: clamp(3rem, 9vw, 7rem);

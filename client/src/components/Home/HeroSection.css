@@ -28,11 +28,11 @@
   position: fixed;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
   z-index: 100;
   opacity: 0;
   pointer-events: none;
   white-space: nowrap;
+  will-change: top, left, transform, opacity;
 }
 
 .hero__intro-kovantra {
@@ -40,7 +40,7 @@
   font-size: 8rem;
   font-weight: 300;
   letter-spacing: 0.15em;
-  color: var(--color-text-primary);
+  color: #ffffff; /* Explicitly white for the dark intro screen */
   white-space: nowrap;
   display: inline-block;
 }
@@ -71,13 +71,13 @@
 .hero__image-container {
   position: relative;
   z-index: 1;
-  width: calc(100% - 120px);  /* 60px margin on each side */
+  width: calc(100% - 140px);  /* slightly reduced size */
   max-width: 1600px;
-  height: calc(100vh - 120px); /* 60px margin top and bottom */
+  height: calc(100vh - 140px); /* slightly reduced size */
   overflow: hidden;
   border-radius: 2px;
   opacity: 0;
-  clip-path: inset(50% 50% 50% 50%);
+  clip-path: polygon(50% 48%, 52% 50%, 50% 52%, 48% 50%);
   will-change: clip-path;
 }
 
@@ -167,15 +167,15 @@
    ========================= */
 @media (max-width: 1024px) {
   .hero__image-container {
-    width: calc(100% - 80px);  /* 40px each side */
-    height: calc(100vh - 80px);
+    width: calc(100% - 100px);
+    height: calc(100vh - 100px);
   }
 }
 
 @media (max-width: 768px) {
   .hero__image-container {
-    width: calc(100% - 40px);   /* 20px each side */
-    height: calc(100vh - 40px);
+    width: calc(100% - 60px);
+    height: calc(100vh - 60px);
   }
 
   .hero__intro-kovantra {

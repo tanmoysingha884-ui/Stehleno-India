@@ -12,57 +12,61 @@ const HeroSection = ({ onIntroComplete }) => {
   const mainImageRef = useRef(null);
   const imageContainerRef = useRef(null);
   const introTextRef = useRef(null);
-  const timeRef = useRef(null);
-  const archTextRef = useRef(null);
-  const yearRef = useRef(null);
   const introOverlayRef = useRef(null);
-  const [currentTime, setCurrentTime] = useState('');
-
-  // Live clock
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      const hours = String(now.getHours()).padStart(2, '0');
-      const minutes = String(now.getMinutes()).padStart(2, '0');
-      const seconds = String(now.getSeconds()).padStart(2, '0');
-      setCurrentTime(`${hours}:${minutes}:${seconds} IST`);
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline();
       const moveLabel = 'move';
 
+      const getNavbarLogoRect = () => {
+        const el = document.getElementById('navbar-logo');
+        return el ? el.getBoundingClientRect() : null;
+      };
+
+      const DIAGONAL_START = 'polygon(50% 48%, 52% 50%, 50% 52%, 48% 50%)';
+      const FULL_REVEAL = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
+
       // Set image hidden initially
       tl.set(imageContainerRef.current, {
         opacity: 1,
-        clipPath: 'inset(50% 50% 50% 50%)',
+        clipPath: DIAGONAL_START,
       });
 
       // ─── Phase 1: "KOVANTRA" slides UP from below to center ───
-      tl.set(introTextRef.current, { opacity: 1, y: '100vh' });
+      tl.set(introTextRef.current, { 
+        opacity: 1, 
+        y: '100vh',
+        top: '50%',
+        left: '50%',
+        xPercent: -50,
+        yPercent: -50,
+        color: '#ffffff' // Force white for intro
+      });
       tl.to(introTextRef.current, {
         y: 0,
-        duration: 0.9,
+        duration: 1.2,
         ease: 'expo.out',
       });
 
-      // Hold at center
-      tl.to(introTextRef.current, { duration: 0.4 });
+      // Hold at center for impact
+      tl.to(introTextRef.current, { duration: 0.6 });
 
-      // ─── Phase 2: Word moves to navbar + image reveals ───
+      // ─── Phase 2: Word flies UP to navbar position (STILL ON BLACK) ───
       tl.add(moveLabel);
 
-      // Word flies UP to navbar position & shrinks
       tl.to(introTextRef.current, {
-        top: '14px',
-        left: '24px',
-        transform: 'translate(0, 0)',
-        duration: 1.1,
+        top: () => {
+          const rect = getNavbarLogoRect();
+          return rect ? rect.top : 20;
+        },
+        left: () => {
+          const rect = getNavbarLogoRect();
+          return rect ? rect.left : 24;
+        },
+        xPercent: 0,
+        yPercent: 0,
+        duration: 1.4,
         ease: 'expo.inOut',
       }, moveLabel);
 
@@ -71,66 +75,60 @@ const HeroSection = ({ onIntroComplete }) => {
         {
           fontSize: '1.1rem',
           letterSpacing: '0.18em',
-          duration: 1.1,
+          fontWeight: 300,
+          duration: 1.4,
           ease: 'expo.inOut',
         },
         moveLabel
       );
 
-      // Black overlay fades — starts with move
+      // ─── Phase 3: Reveal World AFTER word is out of the center ───
+      const revealLabel = 'reveal';
+      tl.add(revealLabel, '-=0.2'); 
+
+      // Black overlay fades to reveal everything behind
       tl.to(
         introOverlayRef.current,
-        { opacity: 0, duration: 1, ease: 'power2.inOut' },
-        moveLabel
+        { opacity: 0, duration: 1.4, ease: 'power2.inOut' },
+        revealLabel
       );
 
       // Blurred bg fades in
       tl.fromTo(
         bgBlurRef.current,
         { opacity: 0 },
-        { opacity: 1, duration: 0.8, ease: 'power2.out' },
-        moveLabel
+        { opacity: 1, duration: 1.2, ease: 'power2.out' },
+        revealLabel
       );
 
-      // Image expands from center as word moves to navbar
+      // Image expands from center
       tl.to(
         imageContainerRef.current,
         {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          duration: 1.2,
+          clipPath: FULL_REVEAL,
+          duration: 1.8,
           ease: 'expo.inOut',
         },
-        `${moveLabel}+=0.1`
+        revealLabel
       );
 
-      // Subtle zoom-out during reveal
-      tl.fromTo(
-        mainImageRef.current,
-        { scale: 1.1 },
-        { scale: 1, duration: 1.6, ease: 'power3.out' },
-        moveLabel
-      );
+      // ─── Phase 4: Final Cleanup ───
+      // Reveal navbar near the end of the overlay fade so it can cross-fade with the intro logo.
+      tl.call(() => {
+        if (onIntroComplete) onIntroComplete();
+      }, null, 'reveal+=0.95');
 
-      // Fade out intro text and hand off to real navbar logo
+      // Seamlessly hand off to the real navbar logo (which is now visible under the fading overlay)
       tl.to(introTextRef.current, {
         opacity: 0,
-        duration: 0.2,
+        duration: 0.35,
         ease: 'power2.out',
         onComplete: () => {
           introTextRef.current.style.display = 'none';
-          if (onIntroComplete) onIntroComplete();
         },
-      }, `${moveLabel}+=1.0`);
+      }, 'reveal+=1.05'); 
 
-      // Corner elements fade in
-      tl.fromTo(
-        [timeRef.current, archTextRef.current, yearRef.current].filter(Boolean),
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' },
-        `${moveLabel}+=0.7`
-      );
-
-      // Parallax on scroll
+      // Parallax on scroll using Y transform only
       gsap.to(mainImageRef.current, {
         y: '-8%',
         scrollTrigger: {
@@ -147,7 +145,7 @@ const HeroSection = ({ onIntroComplete }) => {
   }, []);
 
   return (
-    <section className="hero" ref={heroRef} id="hero-section">
+    <section className="hero" ref={heroRef} id="hero-section" data-nav-theme="dark">
       {/* Black intro overlay — visible on load, fades out after animation */}
       <div className="hero__intro-overlay" ref={introOverlayRef} />
 
@@ -170,22 +168,6 @@ const HeroSection = ({ onIntroComplete }) => {
           className="hero__main-image"
         />
       </div>
-
-      {/* Corner: Top-Left — Time */}
-      <div className="hero__corner hero__corner--tl" ref={timeRef}>
-        <span className="hero__time">{currentTime}</span>
-      </div>
-
-      {/* Corner: Top-Right — ARCHITECTURE vertical */}
-      <div className="hero__corner hero__corner--tr" ref={archTextRef}>
-        <span className="hero__arch-text">ARCHITECTURE</span>
-      </div>
-
-      {/* Corner: Bottom-Right — Year */}
-      <div className="hero__corner hero__corner--br" ref={yearRef}>
-        <span className="hero__year">2024–2026</span>
-      </div>
-
     </section>
   );
 };

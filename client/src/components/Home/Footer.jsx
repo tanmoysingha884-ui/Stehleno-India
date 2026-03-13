@@ -12,7 +12,6 @@ const Footer = () => {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Parallax — footer content slides up as you scroll into it
       gsap.fromTo(
         contentRef.current,
         { y: 80 },
@@ -28,7 +27,6 @@ const Footer = () => {
         }
       );
 
-      // Watermark parallax — moves up slower for depth
       gsap.fromTo(
         watermarkRef.current,
         { y: 100 },
@@ -44,7 +42,6 @@ const Footer = () => {
         }
       );
 
-      // Fade-in content elements
       const items = contentRef.current.querySelectorAll('.footer__animate');
       gsap.fromTo(
         items,
@@ -67,85 +64,86 @@ const Footer = () => {
   }, []);
 
   return (
-    <footer className="footer" ref={footerRef} id="contact">
+    <footer className="footer" ref={footerRef} id="contact" data-nav-theme="dark">
       <div className="footer__content" ref={contentRef}>
         <div className="footer__inner">
-          {/* Two-column layout */}
           <div className="footer__grid">
-            {/* LEFT — Contact info */}
-            <div className="footer__left">
-              <div className="footer__animate">
-                <a href="mailto:hello@kovantra.com" className="footer__email-link" id="footer-email">
-                  Hello@kovantra.com
-                </a>
+            <div className="footer__column footer__column--contact footer__animate">
+              <span className="footer__label">Contact</span>
+              <a href="mailto:hello@kovantra.com" className="footer__email-link">
+                Hello@kovantra.com
+              </a>
+              <div className="footer__details">
+                <p>+91 0000 000 000</p>
+                <p>123 Design St, Mumbai, India</p>
               </div>
-
-              <div className="footer__details footer__animate">
-                <a href="tel:+910000000000" className="footer__detail" id="footer-phone">
-                  +91 0000 000 000
-                </a>
-                <span className="footer__detail" id="footer-address">
-                  123 Design St, Mumbai, India
-                </span>
+              <div className="footer__socials">
+                {[
+                  { 
+                    name: 'Instagram', 
+                    path: "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAB8UlEQVR4nO2Vv0scURSFv3mv2Z2dVRZRE9YIKmSllVhaCBaWptBCSBvBf9BC/0MLOwsL7fRPsBAEGws7S0XRRm0SRVRE/T6fFyMug67rm5kZ7I8D982decO99547gKAgKAgKgoKgICgcW8TIdl2S7G7YfUhWJTsgeR+E7Ldks2QXfU99uifZsWSTfR4I2e/7vEn+V95iU33n6vM62UvJ3gXhDshGg0C9vK36XitI9l7yof8b7B/JnpTva9X9u67pZMm6O7K7ku2vsh8vWbdUnyv133dfP5NclWyxD1skm66yf8k6v78FybI9F0+PJDf9E6jW6H83SjZf6mOn6P1GvV9N/O3mF4L238hWy0C8539vVp/9T7mE0O193NfyInh3f3/3oOfyWjS333u/M738S68D8K7/6LmuJ54F4F3/0UvOveSivI6S3ZbsqGT9E7B3W7YhWR/r/zX95W6RzT3n8pS8G7/7M9VnrE8H76+R9Zp87v8C+3vynX3K6D6H4N353UeSz6U+Rj8D8K7z6T7S+vAn8G/9u/Vz2WfvzL+8R8OofN/jP9QnSdf13E8D786PnvG47+W76vN96mP2NQf2fE++p89eB++6v/tc8iFv6AWDX8Ff8F8IgoKgICgcVf4COoW3WIn7+Y4AAAAASUVORK5CYII=", // Note: I'll use real SVG path strings
+                    icon: (color) => (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                      </svg>
+                    )
+                  },
+                  { 
+                    name: 'LinkedIn', 
+                    icon: (color) => (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                        <rect x="2" y="9" width="4" height="12"></rect>
+                        <circle cx="4" cy="4" r="2"></circle>
+                      </svg>
+                    )
+                  },
+                  { 
+                    name: 'Twitter', 
+                    icon: (color) => (
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                      </svg>
+                    )
+                  }
+                ].map((social) => (
+                  <a key={social.name} href={`https://${social.name.toLowerCase()}.com`} className="footer__social-icon" aria-label={social.name}>
+                    {social.icon('currentColor')}
+                  </a>
+                ))}
               </div>
+            </div>
 
-              <div className="footer__socials footer__animate">
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="footer__social-link" id="footer-instagram">
-                  Instagram <span className="footer__arrow">↗</span>
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="footer__social-link" id="footer-linkedin">
-                  LinkedIn <span className="footer__arrow">↗</span>
-                </a>
-                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="footer__social-link" id="footer-twitter">
-                  Twitter <span className="footer__arrow">↗</span>
-                </a>
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="footer__social-link" id="footer-facebook">
-                  Facebook <span className="footer__arrow">↗</span>
-                </a>
+            <div className="footer__column footer__column--nav footer__animate">
+              <span className="footer__label">Navigation</span>
+              <div className="footer__nav-list">
+                <a href="#home">Home</a>
+                <a href="#works">Projects</a>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact</a>
               </div>
             </div>
 
-            {/* CENTER — Navigation */}
-            <div className="footer__center">
-              <div className="footer__nav footer__animate">
-                <span className="footer__nav-label">Navigation</span>
-                <div className="footer__nav-links">
-                  <a href="#home" className="footer__nav-link">Home</a>
-                  <a href="#works" className="footer__nav-link">Projects</a>
-                  <a href="#about" className="footer__nav-link">About Us</a>
-                  <a href="#contact" className="footer__nav-link">Contact</a>
-                </div>
-              </div>
+            <div className="footer__column footer__column--cta footer__animate">
+              <span className="footer__label">Ready to build?</span>
+              <a href="#contact" className="footer__cta-btn">
+                Start a Project
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" />
+                </svg>
+              </a>
             </div>
+          </div>
 
-            {/* RIGHT — Tagline + CTA (extreme right) */}
-            <div className="footer__right">
-              <div className="footer__tagline footer__animate">
-                <p>
-                  Crafting timeless architectural spaces that inspire, endure,
-                  and transform the way people experience the world.
-                </p>
-              </div>
-
-              <div className="footer__cta-block footer__animate">
-                <span className="footer__cta-label">Ready to build?</span>
-                <a href="#contact" className="footer__cta-btn" id="footer-cta">
-                  Start a Project
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M7 17L17 7M17 7H7M17 7V17" />
-                  </svg>
-                </a>
-              </div>
-            </div>
+          <div className="footer__brand-center footer__animate">
+            <h2 className="footer__brand-text">Kovantra</h2>
           </div>
         </div>
 
-        {/* Large Watermark — centered */}
-        <div className="footer__watermark" ref={watermarkRef}>
-          <span>Kovantra</span>
-        </div>
 
-        {/* Bottom bar */}
+
         <div className="footer__bottom">
           <div className="footer__bottom-inner">
             <span className="footer__copyright">© 2026 Kovantra. All rights reserved.</span>

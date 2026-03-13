@@ -25,9 +25,6 @@
   box-shadow: none;
 }
 
-/* ========================
-   THEME: Default (dark bg = white text)
-   ======================== */
 .navbar__logo-main {
   color: #ffffff;
   transition: color 0.4s ease;
@@ -37,24 +34,18 @@
   background: #ffffff;
 }
 
-/* ========================
-   THEME: Light bg = dark text (navbar--dark)
-   ======================== */
 .navbar--dark .navbar__logo-main {
   color: #0a0a0a;
 }
 
 .navbar--dark .navbar__link-text {
-  color: #333;
+  color: #0a0a0a;
 }
 
 .navbar--dark .navbar__link:hover .navbar__link-text {
   color: #0a0a0a;
 }
 
-.navbar--dark .navbar__link::after {
-  background: #0a0a0a;
-}
 
 .navbar--dark .navbar__cta {
   background: #0a0a0a;
@@ -80,7 +71,6 @@
   position: relative;
 }
 
-/* Logo — extreme left */
 .navbar__logo {
   display: flex;
   align-items: center;
@@ -95,7 +85,6 @@
   letter-spacing: 0.18em;
 }
 
-/* Nav Links — starts on the right, transitions to center */
 .navbar__right-group {
   display: flex;
   align-items: center;
@@ -112,7 +101,6 @@
               transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* When past hero: links move to center via absolute positioning */
 .navbar.past-hero .navbar__links {
   position: absolute;
   left: 50%;
@@ -134,29 +122,11 @@
   transition: color var(--duration-fast) var(--ease-out-expo);
 }
 
-.navbar__link::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform var(--duration-fast) var(--ease-out-expo);
-}
 
 .navbar__link:hover .navbar__link-text {
-  color: var(--color-text-primary);
+  color: #ffffff;
 }
 
-.navbar__link:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-/* CTA Button — right side */
 .navbar__cta {
   font-size: 0.68rem;
   font-weight: 500;
@@ -176,7 +146,6 @@
   transform: translateY(-1px);
 }
 
-/* Hamburger */
 .navbar__hamburger {
   display: none;
   flex-direction: column;
@@ -201,7 +170,6 @@
   transform: rotate(-45deg) translate(2.5px, -2.5px);
 }
 
-/* Mobile Menu */
 .navbar__mobile-menu {
   position: fixed;
   top: 0;
@@ -248,7 +216,6 @@
   padding: 0.85rem 2rem;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .navbar__links {
     display: none;

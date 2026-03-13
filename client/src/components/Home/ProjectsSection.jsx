@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
@@ -16,197 +16,123 @@ const projects = [
   {
     id: 1,
     name: 'Meridian Residence',
-    location: 'Brisbane, QLD',
-    year: '2024',
-    status: 'Completed',
+    category: 'Residential',
+    type: 'Exterior',
     image: project1,
+    width: '52vw',
   },
   {
     id: 2,
     name: 'Apex Tower',
-    location: 'Sydney, NSW',
-    year: '2024',
-    status: 'Under Construction',
+    category: 'Commercial',
+    type: 'Interior',
     image: project2,
+    width: '42vw',
   },
   {
     id: 3,
     name: 'Serene Vista',
-    location: 'Melbourne, VIC',
-    year: '2023',
-    status: 'Completed',
+    category: 'Hospitality',
+    type: 'Exterior',
     image: project3,
+    width: '38vw',
   },
   {
     id: 4,
     name: 'Nova Cultural Center',
-    location: 'Perth, WA',
-    year: '2024',
-    status: 'Under Construction',
+    category: 'Public',
+    type: 'Interior',
     image: project4,
+    width: '45vw',
   },
   {
     id: 5,
     name: 'Horizon Pavilion',
-    location: 'Gold Coast, QLD',
-    year: '2023',
-    status: 'Completed',
+    category: 'Commercial',
+    type: 'Exterior',
     image: project5,
-  },
-  {
-    id: 6,
-    name: 'Elara House',
-    location: 'Adelaide, SA',
-    year: '2025',
-    status: 'In Progress',
-    image: project1,
+    width: '43vw',
   },
 ];
 
-const ProjectCard = ({ project, index }) => {
-  const cardRef = useRef(null);
-  const [isHovered, setIsHovered] = useState(false);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        cardRef.current,
-        { y: 100, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: cardRef.current,
-            start: 'top 90%',
-            end: 'top 60%',
-            toggleActions: 'play none none reverse',
-          },
-        }
-      );
-    }, cardRef);
-
-    return () => ctx.revert();
-  }, []);
-
+const ProjectCard = ({ project }) => {
   return (
-    <div
-      className="featured__card"
-      ref={cardRef}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      id={`project-card-${project.id}`}
+    <div 
+      className="featured__horizontal-card" 
+      style={{ width: project.width }}
+      data-nav-theme="dark"
     >
-      <a href="#" className="featured__card-link">
-        {/* Image */}
-        <div className="featured__card-image-wrapper">
-          <motion.img
-            src={project.image}
-            alt={project.name}
-            className="featured__card-image"
-            animate={{ scale: isHovered ? 1.05 : 1 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          />
+      <div className="featured__card-inner">
+        <div className="featured__card-tags">
+          <span>Exterior</span>
+          <span>Interior</span>
         </div>
 
-        {/* Info below image */}
-        <div className="featured__card-info">
-          <div className="featured__card-left">
-            <span className="featured__card-number">
-              ({String(index + 1).padStart(2, '0')})
-            </span>
-            <h3 className="featured__card-name">{project.name}</h3>
-          </div>
-          <div className="featured__card-right">
-            <span className="featured__card-year">{project.year}</span>
-            <span className="featured__card-status">{project.status}</span>
-            <motion.span
-              className="featured__card-arrow"
-              animate={{ x: isHovered ? 6 : 0 }}
-              transition={{ duration: 0.3 }}
-            >
-              View project →
-            </motion.span>
-          </div>
+        <div className="featured__card-image-container">
+          <img src={project.image} alt={project.name} />
         </div>
-      </a>
+
+        <div className="featured__card-label">
+          {project.name}
+        </div>
+
+        <div className="featured__card-cta">
+          <span>View Project</span>
+        </div>
+      </div>
     </div>
   );
 };
 
 const ProjectsSection = () => {
   const sectionRef = useRef(null);
-  const headingLine1Ref = useRef(null);
-  const headingLine2Ref = useRef(null);
+  const trackRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        headingLine1Ref.current,
-        { y: 80, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 75%',
-          },
-        }
-      );
+      const track = trackRef.current;
+      const section = sectionRef.current;
 
-      gsap.fromTo(
-        headingLine2Ref.current,
-        { y: 80, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          delay: 0.15,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 75%',
-          },
-        }
-      );
+      gsap.to(track, {
+        x: () => -(track.scrollWidth - window.innerWidth),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top top',
+          end: () => `+=${track.scrollWidth - window.innerWidth}`,
+          scrub: 1.2,
+          pin: true,
+          invalidateOnRefresh: true,
+        },
+      });
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section className="featured" ref={sectionRef} id="works">
-      {/* Header — big bold stacked heading */}
-      <div className="featured__header">
-        <div className="featured__heading-wrapper">
-          <h2 className="featured__heading">
-            <span className="featured__heading-line" ref={headingLine1Ref}>
-              FEATURED
-            </span>
-            <span className="featured__heading-line featured__heading-line--indent-2" ref={headingLine2Ref}>
-              WORKS
-            </span>
-          </h2>
+    <section className="featured-horizontal" ref={sectionRef} data-nav-theme="light">
+      <div className="featured__wrapper">
+        <div className="featured__track" ref={trackRef}>
+          <div className="featured__sidebar">
+            <h2 className="featured__main-heading">
+              New<br />Projects
+            </h2>
+          </div>
+
+          {projects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+
+          <div className="featured__view-all-slide">
+            <a href="#" className="featured__view-link">
+              <span>View All</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
         </div>
-      </div>
-
-      {/* Cards grid — 2 per row, tall images */}
-      <div className="featured__grid">
-        {projects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} index={index} />
-        ))}
-      </div>
-
-      <div className="featured__footer">
-        <a href="#" className="featured__view-all" id="projects-view-all">
-          <span>View All Works</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </a>
       </div>
     </section>
   );
