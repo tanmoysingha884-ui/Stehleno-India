@@ -10,11 +10,13 @@ import ClientsSection from '../components/Home/ClientsSection';
 import Footer from '../components/Home/Footer';
 import SmoothScroll from '../components/Home/SmoothScroll';
 import CardShiftSection from '../components/Home/CardShiftSection';
+import ContactSidebar from '../components/Home/ContactSidebar';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Homepage = () => {
   const [introComplete, setIntroComplete] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
   const heroRef = useRef(null);
   const projectsRef = useRef(null);
   const clientsRef = useRef(null);
@@ -22,6 +24,12 @@ const Homepage = () => {
 
   const handleIntroComplete = useCallback(() => {
     setIntroComplete(true);
+  }, []);
+
+  useEffect(() => {
+    // Force scroll to top on reload to ensure intro is seen
+    window.history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
   }, []);
 
   useEffect(() => {
@@ -51,10 +59,10 @@ const Homepage = () => {
 
   return (
     <SmoothScroll>
-      <Navbar introComplete={introComplete} />
+      <Navbar introComplete={introComplete} onContactClick={() => setContactOpen(true)} />
       <main className="content-wrapper">
         {/* Dark Hero Section */}
-        <section ref={heroRef} className="parallax-section parallax-section--hero">
+        <section ref={heroRef} id="home" className="parallax-section parallax-section--hero">
           <HeroSection onIntroComplete={handleIntroComplete} />
         </section>
         
@@ -64,11 +72,11 @@ const Homepage = () => {
             <CardShiftSection />
           </section>
 
-          <section className="parallax-section parallax-section--design">
+          <section id="design" className="parallax-section parallax-section--design">
             <DesignSpacesSection />
           </section>
           
-          <section ref={projectsRef} className="parallax-section parallax-section--projects">
+          <section ref={projectsRef} id="projects" className="parallax-section parallax-section--projects">
             <ProjectsSection />
           </section>
           
@@ -82,8 +90,10 @@ const Homepage = () => {
         </div>
       </main>
       <div ref={footerRef} className="parallax-section--footer">
-        <Footer />
+        <Footer onContactClick={() => setContactOpen(true)} />
       </div>
+
+      <ContactSidebar isOpen={contactOpen} onClose={() => setContactOpen(false)} />
     </SmoothScroll>
   );
 };

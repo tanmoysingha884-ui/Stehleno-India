@@ -30,8 +30,12 @@
   font-weight: 800;
   color: #000000;
   display: inline-block;
-  line-height: 1;
+  line-height: 1.25;
   text-transform: uppercase;
+  overflow: visible;
+  padding: 0.05em 0;
+  -webkit-font-smoothing: antialiased;
+  transform: translateZ(0);
 }
 
 .card-shift__wrapper {

@@ -27,12 +27,15 @@
   font-family: var(--font-logo);
   font-size: clamp(4rem, 11vw, 11rem);
   font-weight: 300;
-  line-height: 1.1;
+  line-height: 1.2;
   letter-spacing: 0.02em;
-  color: #0a0a0a;
+  padding: 0.1em 0;
   text-transform: uppercase;
   display: block;
+  overflow: visible;
   will-change: transform, opacity;
+  -webkit-font-smoothing: antialiased;
+  transform: translateZ(0);
   white-space: nowrap;
   position: relative;
 }

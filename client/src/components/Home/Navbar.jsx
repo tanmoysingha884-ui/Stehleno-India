@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import './Navbar.css';
 
-const Navbar = ({ introComplete }) => {
+const Navbar = ({ introComplete, onContactClick }) => {
   const navRef = useRef(null);
   const logoRef = useRef(null);
   const linksRef = useRef([]);
@@ -86,8 +86,8 @@ const Navbar = ({ introComplete }) => {
 
   const navLinks = [
     { label: 'Home', href: '#home' },
-    { label: 'Project', href: '#works' },
-    { label: 'About Us', href: '#about' },
+    { label: 'Design', href: '#design' },
+    { label: 'Project', href: '#projects' },
     { label: 'Contact', href: '#contact' },
   ];
 
@@ -104,27 +104,39 @@ const Navbar = ({ introComplete }) => {
 
         <div className="navbar__right-group">
           <div className={`navbar__links`}>
-            {navLinks.map((link, i) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="navbar__link"
-                ref={(el) => (linksRef.current[i] = el)}
-                id={`nav-link-${link.label.toLowerCase().replace(/\s/g, '-')}`}
-              >
-                <span className="navbar__link-text">{link.label}</span>
-              </a>
-            ))}
+            {navLinks.map((link, i) => {
+              const isContact = link.label === 'Contact';
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="navbar__link"
+                  ref={(el) => (linksRef.current[i] = el)}
+                  id={`nav-link-${link.label.toLowerCase().replace(/\s/g, '-')}`}
+                  onClick={(e) => {
+                    if (isContact) {
+                      e.preventDefault();
+                      onContactClick();
+                    }
+                  }}
+                >
+                  <span className="navbar__link-text">{link.label}</span>
+                </a>
+              );
+            })}
           </div>
 
-          <a
-            href="#contact"
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              onContactClick();
+            }}
             className="navbar__cta"
             ref={ctaRef}
             id="nav-cta-enquire"
           >
             Get in touch
-          </a>
+          </button>
         </div>
 
         <button
@@ -139,19 +151,35 @@ const Navbar = ({ introComplete }) => {
       </div>
 
       <div className={`navbar__mobile-menu ${menuOpen ? 'open' : ''}`} id="mobile-menu">
-        {navLinks.map((link) => (
-          <a
-            key={link.label}
-            href={link.href}
-            className="navbar__mobile-link"
-            onClick={() => setMenuOpen(false)}
-          >
-            {link.label}
-          </a>
-        ))}
-        <a href="#contact" className="navbar__mobile-cta" onClick={() => setMenuOpen(false)}>
+        {navLinks.map((link) => {
+          const isContact = link.label === 'Contact';
+          return (
+            <a
+              key={link.label}
+              href={link.href}
+              className="navbar__mobile-link"
+              onClick={(e) => {
+                setMenuOpen(false);
+                if (isContact) {
+                  e.preventDefault();
+                  onContactClick();
+                }
+              }}
+            >
+              {link.label}
+            </a>
+          );
+        })}
+        <button 
+          className="navbar__mobile-cta" 
+          onClick={(e) => {
+            e.preventDefault();
+            setMenuOpen(false);
+            onContactClick();
+          }}
+        >
           Get in touch
-        </a>
+        </button>
       </div>
     </nav>
   );

@@ -5,7 +5,7 @@ import './Footer.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const Footer = () => {
+const Footer = ({ onContactClick }) => {
   const footerRef = useRef(null);
   const contentRef = useRef(null);
   const watermarkRef = useRef(null);
@@ -120,20 +120,34 @@ const Footer = () => {
               <span className="footer__label">Navigation</span>
               <div className="footer__nav-list">
                 <a href="#home">Home</a>
-                <a href="#works">Projects</a>
-                <a href="#about">About Us</a>
-                <a href="#contact">Contact</a>
+                <a href="#design">Design</a>
+                <a href="#projects">Project</a>
+                <button 
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onContactClick();
+                  }}
+                  className="footer__nav-btn"
+                >
+                  Contact
+                </button>
               </div>
             </div>
 
             <div className="footer__column footer__column--cta footer__animate">
               <span className="footer__label">Ready to build?</span>
-              <a href="#contact" className="footer__cta-btn">
+              <button 
+                onClick={(e) => {
+                  e.preventDefault();
+                  onContactClick();
+                }} 
+                className="footer__cta-btn"
+              >
                 Start a Project
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M7 17L17 7M17 7H7M17 7V17" />
                 </svg>
-              </a>
+              </button>
             </div>
           </div>
 
