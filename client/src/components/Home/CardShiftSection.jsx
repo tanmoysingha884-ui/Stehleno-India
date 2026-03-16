@@ -24,26 +24,24 @@ const CardShiftSection = () => {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: '+=250%', // Increased scroll distance to make motion slower
-          scrub: 1.5,    // Higher scrub value for smoother, more deliberate movement
+          end: '+=250%', 
+          scrub: 1.5,    
           pin: true,
           anticipatePin: 1,
         },
       });
 
-      // ─── Initial State ───
-      // Text characters spread out horizontally
+
       tl.set(chars, { 
-        x: (i) => (i - 4) * 100, // Spread characters
+        x: (i) => (i - 4) * 100, 
         opacity: 0,
         scale: 1.2
       });
 
-      // Cards hidden above/below
+    
       tl.set(cardMiddleRef.current, { y: '-100%', opacity: 0 });
       tl.set([cardLeftRef.current, cardRightRef.current], { y: '100%', opacity: 0 });
 
-      // ─── Phase 1: Horizontal Text Assembly ───
       tl.to(chars, {
         x: 0,
         opacity: 1,
@@ -56,7 +54,6 @@ const CardShiftSection = () => {
         ease: 'power3.out'
       });
 
-      // ─── Phase 2: Cards Align and STAY ───
       const alignLabel = 'align';
       tl.add(alignLabel, '-=0.5');
 
@@ -75,7 +72,6 @@ const CardShiftSection = () => {
         stagger: 0.1
       }, alignLabel);
 
-      // Dead duration at end to ensure user sees the final state before passing
       tl.to({}, { duration: 1 });
 
     }, sectionRef);
@@ -87,7 +83,6 @@ const CardShiftSection = () => {
 
   return (
     <section className="card-shift card-shift--light" ref={sectionRef} data-nav-theme="light">
-      {/* Horizontal Animated Text */}
       <div className="card-shift__bg-container" ref={textContainerRef}>
         {brandName.split('').map((char, i) => (
           <span key={i} className="char">{char}</span>

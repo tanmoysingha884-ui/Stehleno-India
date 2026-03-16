@@ -38,12 +38,14 @@
   transform: translateZ(0);
   white-space: nowrap;
   position: relative;
+  font-weight: 400;
 }
 
 .design-spaces__line--with-image {
   display: inline-flex;
   align-items: center;
   gap: clamp(0.5rem, 2vw, 2rem);
+  font-weight: 400;
 }
 
 

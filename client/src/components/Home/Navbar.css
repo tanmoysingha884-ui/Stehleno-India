@@ -80,8 +80,8 @@
 
 .navbar__logo-main {
   font-family: var(--font-logo);
-  font-size: 1.1rem;
-  font-weight: 300;
+  font-size: 1.3rem;
+  font-weight: 500;
   letter-spacing: 0.18em;
 }
 
@@ -114,8 +114,8 @@
 }
 
 .navbar__link-text {
-  font-size: 0.72rem;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #ffffff;
@@ -128,7 +128,7 @@
 }
 
 .navbar__cta {
-  font-size: 0.68rem;
+  font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
