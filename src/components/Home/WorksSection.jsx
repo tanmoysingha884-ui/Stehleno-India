@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import './WorksSection.css';
 
 import project1 from '../../assets/images/project-1.png';
 import project2 from '../../assets/images/project-2.png';
@@ -86,32 +85,42 @@ const WorksSection = () => {
   }, []);
 
   return (
-    <section className="works" ref={sectionRef} id="projects" data-nav-theme="light">
-      <div className="works__bg-text" aria-hidden="true">
-        <span>PROJECTS</span>
+    <section
+      ref={sectionRef}
+      id="works"
+      data-nav-theme="light"
+      className="relative flex h-screen w-full flex-col items-center justify-start overflow-hidden bg-white pt-[8vh] max-md:h-auto max-md:min-h-screen max-md:overflow-y-visible max-md:pt-20"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-0 top-1/4 z-0 w-full -translate-y-1/2 select-none text-center"
+      >
+        <span className="whitespace-nowrap font-logo text-[clamp(4rem,12vw,15rem)] font-bold uppercase leading-[0.8] tracking-[0.05em] text-black max-md:text-[clamp(3rem,12vw,5rem)]">
+          PROJECTS
+        </span>
       </div>
 
-      <div className="works__stage">
+      <div className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center max-md:relative max-md:h-auto max-md:flex-col max-md:gap-8 max-md:py-8">
         {projects.map((project, i) => (
           <div
-            className="works__card"
             key={project.id}
             ref={(el) => (cardsRef.current[i] = el)}
             style={{ zIndex: i + 1 }}
             data-nav-theme="dark"
+            className="group absolute flex h-[45vh] w-[22vw] flex-col overflow-hidden rounded pointer-events-auto border border-black/5 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.05)] will-change-transform max-md:relative max-md:h-[60vh] max-md:w-[90vw] max-md:!translate-x-0 max-md:!translate-y-0 max-md:!opacity-100"
           >
-
-            
-            <div className="works__card-image-wrapper">
+            <div className="absolute left-0 top-0 z-[1] h-full w-full overflow-hidden">
               <img
                 src={project.image}
                 alt={project.name}
-                className="works__card-image"
+                className="block h-full w-full object-cover transition-transform duration-[1200ms] ease-expo group-hover:scale-105"
               />
             </div>
-            
-            <div className="works__card-label">
-              <span className="works__card-name">{project.name}</span>
+
+            <div className="absolute bottom-0 left-0 z-[3] flex items-center bg-white py-4 pl-6 pr-10">
+              <span className="whitespace-nowrap font-sans text-[0.9rem] font-medium capitalize tracking-[0.03em] text-[#7a7a7a]">
+                {project.name}
+              </span>
             </div>
           </div>
         ))}

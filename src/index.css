@@ -1,6 +1,38 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/*
+ * Tailwind v4. Preflight (the CSS reset) is intentionally left out for now — the
+ * site still has ~30 hand-written component stylesheets and Preflight would fight
+ * them. Switch the block below to a plain `@import "tailwindcss";` once the CSS
+ * migration is complete.
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* Expose the existing design tokens to Tailwind utilities (text-accent, font-logo, …). */
+@theme {
+  --color-bg: #0a0a0a;
+  --color-bg-secondary: #0f0f0f;
+  --color-bg-tertiary: #1a1a1a;
+  --color-text-primary: #121212;
+  --color-text-secondary: #666666;
+  --color-text-muted: #999999;
+  --color-accent: #c9a96e;
+  --color-accent-light: #dfc69a;
+
+  /* One typeface across the whole site — the navbar's font (Inter). `--font-logo`
+     and `--font-serif` are kept as aliases so existing utilities still resolve. */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-logo: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
 
 :root {
+  --in-oklab: ;
   --color-theme-bg: #ffffff; 
   --color-bg: #0a0a0a;
   --color-bg-secondary: #0f0f0f;
@@ -15,8 +47,9 @@
   --color-overlay: rgba(0, 0, 0, 0.05);
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-logo: 'Outfit', sans-serif;
-  
+  --font-logo: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
   --tracking-tight: -0.02em;
   --tracking-normal: 0.02em;
   --tracking-wide: 0.1em;
@@ -32,30 +65,65 @@
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --duration-fast: 0.25s;
+  --duration-normal: 0.4s;
+  --duration-slow: 0.7s;
 }
 
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* Base reset + element defaults live in @layer base so Tailwind utilities
+   (@layer utilities) win over them — otherwise `* { margin:0; padding:0 }`
+   would kill every spacing utility. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-html {
-  font-size: 16px;
-  scroll-behavior: auto;
-  -webkit-font-smoothing: antialiased;
-}
+  html {
+    font-size: 16px;
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
 
-body {
-  font-family: var(--font-sans);
-  background-color: #0a0a0a;
-  color: #ffffff;
-  line-height: 1.5;
-  overflow-x: hidden;
-  margin: 0;
-  padding: 0;
+  body {
+    font-family: var(--font-sans);
+    background-color: #0a0a0a;
+    color: #ffffff;
+    line-height: 1.5;
+    overflow-x: hidden;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: inherit;
+    transition: all 0.4s var(--ease-out-expo);
+  }
+
+  /* Force light sections white. Sections that opt into a dark theme keep their own
+     colours — without this the About page's dark cinematic sections get whitewashed. */
+  section:not(.hero):not(.footer):not([data-nav-theme='dark']) {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-logo);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  p {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    letter-spacing: var(--tracking-normal);
+  }
 }
 
 .content-wrapper {
@@ -67,29 +135,7 @@ body {
 .white-content-block {
   background-color: #ffffff !important;
   position: relative;
-  z-index: 11; 
-}
-
-a {
-  text-decoration: none !important;
-  color: inherit;
-  transition: all 0.4s var(--ease-out-expo);
-}
-
-section:not(.hero):not(.footer) {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-}
-
-h1, h2, h3 {
-  font-family: var(--font-logo);
-  letter-spacing: var(--tracking-tight);
-}
-
-p {
-  font-family: var(--font-sans);
-  font-weight: 300;
-  letter-spacing: var(--tracking-normal);
+  z-index: 11;
 }
 
 .parallax-section {
@@ -129,4 +175,60 @@ p {
 .parallax-section--footer {
   z-index: 16;
   background-color: #0a0a0a !important;
+}
+
+/* Client-logo marquee (ClientsSection) */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* Contact page black text marquee (ContactSection) */
+@keyframes scrollMarquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* About page — wave-strip header text swap (AboutPage) */
+@keyframes titleSwapFade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+.brand-gradient-text {
+  color: #1a7e70;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .brand-gradient-text {
+    background-color: #1a7e70;
+    background-image: linear-gradient(to right var(--in-oklab), #5ec2bd, #1a7e70);
+    background-size: var(--char-bg-size, 100% 100%);
+    background-position: var(--char-bg-pos, 0 0);
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  .brand-gradient-text {
+    background-color: transparent;
+    background-image: none;
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+  }
 }

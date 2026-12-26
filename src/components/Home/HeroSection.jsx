@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import './HeroSection.css';
 import heroBg from '../../assets/images/hero-4k.png';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -140,26 +139,46 @@ const HeroSection = ({ onIntroComplete }) => {
     }, heroRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [onIntroComplete]);
 
   return (
-    <section className="hero" ref={heroRef} id="hero-section" data-nav-theme="dark">
-      <div className="hero__intro-overlay" ref={introOverlayRef} />
+    // `hero` class is kept: index.css excludes .hero from the forced-white section rule.
+    <section
+      ref={heroRef}
+      id="hero-section"
+      data-nav-theme="dark"
+      className="hero relative flex h-screen min-h-[600px] w-full items-center justify-center overflow-hidden bg-[#0a0a0a]"
+    >
+      <div ref={introOverlayRef} className="pointer-events-none fixed inset-0 z-[99] bg-[#0a0a0a]" />
 
-      <div className="hero__intro-text" ref={introTextRef} id="intro-logo">
-        <span className="hero__intro-kovantra">STEHLENO INDIA</span>
+      <div
+        ref={introTextRef}
+        id="intro-logo"
+        className="pointer-events-none fixed left-1/2 top-1/2 z-[100] whitespace-nowrap opacity-0 will-change-[top,left,transform,opacity]"
+      >
+        <span className="hero__intro-kovantra inline-block whitespace-nowrap font-logo text-[8rem] font-light tracking-[0.15em] text-white max-md:text-[clamp(2.5rem,12vw,5rem)]">
+          STEHLENO INDIA
+        </span>
       </div>
 
-      <div className="hero__bg-blur" ref={bgBlurRef}>
-        <img src={heroBg} alt="" className="hero__bg-blur-image" aria-hidden="true" />
+      <div ref={bgBlurRef} className="absolute inset-[-60px] z-0 opacity-0">
+        <img
+          src={heroBg}
+          alt=""
+          aria-hidden="true"
+          className="h-full w-full scale-[1.15] object-cover object-center [filter:blur(25px)_saturate(0.85)_brightness(0.9)]"
+        />
       </div>
 
-      <div className="hero__image-container" ref={imageContainerRef}>
+      <div
+        ref={imageContainerRef}
+        className="relative z-[1] h-[calc(100vh-140px)] w-[calc(100%-140px)] max-w-[1600px] overflow-hidden rounded-[2px] opacity-0 will-change-[clip-path] [clip-path:polygon(50%_48%,52%_50%,50%_52%,48%_50%)] max-lg:h-[calc(100vh-100px)] max-lg:w-[calc(100%-100px)] max-md:h-[calc(100vh-60px)] max-md:w-[calc(100%-60px)]"
+      >
         <img
           ref={mainImageRef}
           src={heroBg}
           alt="Modern architectural masterpiece"
-          className="hero__main-image"
+          className="h-full w-full object-cover object-center will-change-transform backface-hidden"
         />
       </div>
     </section>

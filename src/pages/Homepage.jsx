@@ -1,16 +1,16 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Navbar from '../components/Home/Navbar';
+import Navbar from '../components/Navbar/Navbar';
+import Footer from '../components/Footer/Footer';
+import ContactSidebar from '../components/ContactSidebar/ContactSidebar';
 import HeroSection from '../components/Home/HeroSection';
 import DesignSpacesSection from '../components/Home/DesignSpacesSection';
 import ProjectsSection from '../components/Home/ProjectsSection';
 import WorksSection from '../components/Home/WorksSection';
 import ClientsSection from '../components/Home/ClientsSection';
-import Footer from '../components/Home/Footer';
 import SmoothScroll from '../components/Home/SmoothScroll';
 import CardShiftSection from '../components/Home/CardShiftSection';
-import ContactSidebar from '../components/Home/ContactSidebar';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,8 +19,6 @@ const Homepage = () => {
   const [contactOpen, setContactOpen] = useState(false);
   const [footerReached, setFooterReached] = useState(false);
   const heroRef = useRef(null);
-  const projectsRef = useRef(null);
-  const clientsRef = useRef(null);
   const footerRef = useRef(null);
 
   const handleIntroComplete = useCallback(() => {
@@ -89,7 +87,7 @@ const Homepage = () => {
             <DesignSpacesSection />
           </section>
           
-          <section ref={projectsRef} id="projects" className="parallax-section parallax-section--projects">
+          <section id="projects" className="parallax-section parallax-section--projects">
             <ProjectsSection />
           </section>
           
@@ -97,7 +95,7 @@ const Homepage = () => {
             <WorksSection />
           </section>
 
-          <section ref={clientsRef} className="parallax-section parallax-section--clients">
+          <section className="parallax-section parallax-section--clients">
             <ClientsSection />
           </section>
         </div>

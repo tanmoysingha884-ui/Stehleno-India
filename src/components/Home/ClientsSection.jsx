@@ -1,9 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, cloneElement } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import './ClientsSection.css';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const ICON_CLASS =
+  'h-[clamp(72px,9vw,110px)] w-[clamp(72px,9vw,110px)] text-[#444] transition-colors duration-300 group-hover:text-[#0a0a0a]';
 
 const clientsRow1 = [
   { name: 'Tata Steel', id: 'godrej' },
@@ -109,23 +111,31 @@ const BrandIcon = ({ id }) => {
       </svg>
     ),
   };
-  return icons[id] || null;
+  return icons[id] ? cloneElement(icons[id], { className: ICON_CLASS }) : null;
 };
 
 const MarqueeRow = ({ clients, direction = 'left', speed = 30 }) => {
   const doubled = [...clients, ...clients];
-  const trackClass = `clients__marquee-track${direction === 'right' ? ' clients__marquee-track--reverse' : ''}`;
 
   return (
-    <div className="clients__marquee-wrapper">
+    <div className="group w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
       <div
-        className={trackClass}
         style={{ '--marquee-speed': `${speed}s` }}
+        className={`flex w-max items-center gap-[clamp(3rem,6vw,6rem)] will-change-transform group-hover:[animation-play-state:paused] ${
+          direction === 'right'
+            ? 'animate-[marquee-right_var(--marquee-speed,35s)_linear_infinite]'
+            : 'animate-[marquee-left_var(--marquee-speed,35s)_linear_infinite]'
+        }`}
       >
         {doubled.map((client, i) => (
-          <div className="clients__logo-item" key={`${client.id}-${i}`}>
+          <div
+            key={`${client.id}-${i}`}
+            className="group flex flex-shrink-0 cursor-default flex-col items-center gap-4 px-8 py-4 opacity-65 transition-[transform,opacity] duration-300 ease-expo hover:scale-110 hover:opacity-100 max-md:px-4 max-md:py-3"
+          >
             <BrandIcon id={client.id} />
-            <span className="clients__logo-name">{client.name}</span>
+            <span className="font-logo text-[0.75rem] font-semibold uppercase tracking-[0.15em] text-[#888] transition-colors duration-300 group-hover:text-[#0a0a0a]">
+              {client.name}
+            </span>
           </div>
         ))}
       </div>
@@ -159,11 +169,18 @@ const ClientsSection = () => {
   }, []);
 
   return (
-    <section className="clients" ref={sectionRef} id="clients-section" data-nav-theme="light">
+    <section
+      ref={sectionRef}
+      id="clients-section"
+      data-nav-theme="light"
+      className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-white py-[clamp(8rem,15vh,12rem)] max-md:py-12"
+    >
       <MarqueeRow clients={clientsRow1} speed={15} />
 
-      <div className="clients__heading-wrapper" ref={headingRef}>
-        <h2 className="clients__heading">Clients</h2>
+      <div ref={headingRef} className="py-[clamp(1.2rem,2.5vh,2rem)] text-center max-md:py-8">
+        <h2 className="font-logo text-[clamp(3.5rem,9vw,8rem)] font-extrabold uppercase leading-none tracking-[0.08em] text-[#0a0a0a]">
+          Clients
+        </h2>
       </div>
 
       <MarqueeRow clients={clientsRow2} direction="right" speed={12} />
